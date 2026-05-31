@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nivel EXPERTO · 50 preguntas muy difíciles — Música y Currículo</title>
+<style>
+  :root{
+    --tinta:#1c2530; --tinta-suave:#3d4753; --linea:#dde2e8;
+    --acento:#5a1530; --acento-claro:#efe6ea;
+    --ok:#1d6b3f; --ok-fondo:#e7f4ec; --ok-borde:#9fd3b4;
+    --mal:#9e2222; --mal-fondo:#fbeaea; --mal-borde:#e3b4b4;
+    --fondo:#efece8; --papel:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--fondo);color:var(--tinta);
+    font-family:"Georgia","Cambria","Times New Roman",serif;font-size:17px;line-height:1.55;}
+  .wrap{max-width:860px;margin:0 auto;padding:0 18px 90px;}
+  header.top{background:var(--papel);border-bottom:3px double var(--acento);padding:26px 0 18px;}
+  header.top .inner{max-width:860px;margin:0 auto;padding:0 18px;}
+  .institucion{font-family:"Helvetica Neue",Arial,sans-serif;font-size:.72rem;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--acento);font-weight:700;}
+  .badge{display:inline-block;background:var(--acento);color:#fff;font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:3px 9px;border-radius:10px;margin-left:6px;}
+  header.top h1{font-size:1.5rem;margin:.25em 0 .15em;line-height:1.2;}
+  header.top .sub{font-style:italic;color:var(--tinta-suave);font-size:.98rem;}
+  .panel{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(4px);
+    border-bottom:1px solid var(--linea);box-shadow:0 2px 8px rgba(0,0,0,.05);}
+  .panel .inner{max-width:860px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:12px;
+    align-items:center;justify-content:space-between;}
+  .marcador{font-family:"Helvetica Neue",Arial,sans-serif;font-size:.86rem;display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+  .marcador .chip{padding:3px 10px;border-radius:14px;font-weight:700;}
+  .chip.aciertos{background:var(--ok-fondo);color:var(--ok);}
+  .chip.fallos{background:var(--mal-fondo);color:var(--mal);}
+  .chip.resto{background:#eef1f4;color:var(--tinta-suave);}
+  .chip.pct{background:var(--acento-claro);color:var(--acento);}
+  .controles{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-family:"Helvetica Neue",Arial,sans-serif;font-size:.82rem;}
+  select,button{font-family:"Helvetica Neue",Arial,sans-serif;font-size:.82rem;padding:6px 10px;
+    border:1px solid var(--linea);border-radius:6px;background:#fff;color:var(--tinta);cursor:pointer;}
+  button.accion{background:var(--acento);color:#fff;border-color:var(--acento);font-weight:600;}
+  button.accion:hover{background:#430f24;}
+  button.sec:hover{background:#f3f1ee;}
+  .progreso{height:6px;background:#e0dad4;border-radius:4px;overflow:hidden;margin:14px 0 24px;}
+  .progreso > span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acento),#8a2a4a);transition:width .3s;}
+  .pregunta{background:var(--papel);border:1px solid var(--linea);border-radius:10px;padding:20px 22px;
+    margin:0 0 20px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+  .cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;}
+  .num{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700;color:var(--acento);font-size:.9rem;}
+  .tema{font-family:"Helvetica Neue",Arial,sans-serif;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;
+    color:#fff;background:#8a7680;padding:3px 9px;border-radius:10px;white-space:nowrap;}
+  .enun{margin:4px 0 14px;font-size:1.04rem;}
+  ol.ops{list-style:none;margin:0;padding:0;}
+  ol.ops li{margin:7px 0;}
+  ol.ops button.op{width:100%;text-align:left;display:flex;gap:12px;align-items:flex-start;padding:11px 14px;
+    border:1.5px solid var(--linea);border-radius:8px;background:#fff;font-family:inherit;font-size:1rem;
+    line-height:1.45;color:var(--tinta);transition:all .12s;}
+  ol.ops button.op:hover:not(:disabled){border-color:var(--acento);background:#faf6f8;}
+  ol.ops button.op:disabled{cursor:default;}
+  .letra{flex:0 0 auto;width:25px;height:25px;line-height:25px;text-align:center;border-radius:50%;
+    border:1.5px solid var(--tinta-suave);font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:.8rem;color:var(--tinta-suave);}
+  li.bien button.op{background:var(--ok-fondo);border-color:var(--ok-borde);}
+  li.bien .letra{background:var(--ok);border-color:var(--ok);color:#fff;}
+  li.mal button.op{background:var(--mal-fondo);border-color:var(--mal-borde);}
+  li.mal .letra{background:var(--mal);border-color:var(--mal);color:#fff;}
+  li.bien button.op::after{content:"\2713";margin-left:auto;color:var(--ok);font-weight:700;}
+  li.mal button.op::after{content:"\2717";margin-left:auto;color:var(--mal);font-weight:700;}
+  .feedback{margin-top:12px;padding:12px 15px;border-radius:8px;font-size:.95rem;
+    font-family:"Helvetica Neue",Arial,sans-serif;display:none;}
+  .feedback.show{display:block;}
+  .feedback.correcto{background:var(--ok-fondo);border:1px solid var(--ok-borde);}
+  .feedback.incorrecto{background:var(--mal-fondo);border:1px solid var(--mal-borde);}
+  .feedback .veredicto{font-weight:700;margin-bottom:4px;}
+  .feedback.correcto .veredicto{color:var(--ok);}
+  .feedback.incorrecto .veredicto{color:var(--mal);}
+  .feedback .exp{color:var(--tinta-suave);}
+  .vacio{text-align:center;color:var(--tinta-suave);font-style:italic;padding:40px 0;}
+  footer{text-align:center;font-family:"Helvetica Neue",Arial,sans-serif;font-size:.76rem;color:#9aa3ad;margin-top:30px;}
+  @media (max-width:600px){body{font-size:16px;}.panel .inner{flex-direction:column;align-items:stretch;}.controles{justify-content:space-between;}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="inner">
+    <div class="institucion">Educación Musical en Educación Primaria<span class="badge">Nivel experto</span></div>
+    <h1>50 preguntas muy difíciles — Lenguaje musical, análisis y acústica</h1>
+    <div class="sub">Cálculo de intervalos y escalas modales, transposición, compases engañosos, análisis de partitura y excepciones del temario · Corrección inmediata</div>
+  </div>
+</header>
+<div class="panel">
+  <div class="inner">
+    <div class="marcador">
+      <span class="chip aciertos">Aciertos: <b id="mAcc">0</b></span>
+      <span class="chip fallos">Fallos: <b id="mFall">0</b></span>
+      <span class="chip resto">Respondidas: <b id="mResp">0</b>/<b id="mTot">0</b></span>
+      <span class="chip pct">Nota: <b id="mPct">\u2014</b></span>
+    </div>
+    <div class="controles">
+      <label>Tema: <select id="filtro"></select></label>
+      <button class="sec" id="btnShuffle" title="Barajar preguntas y opciones">\u21BA Barajar</button>
+      <button class="accion" id="btnReset" title="Reiniciar marcador">Reiniciar</button>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+  <div class="progreso"><span id="barra"></span></div>
+  <div id="lista"></div>
+  <footer>50 preguntas de alta dificultad \u00b7 Basadas en los Apuntes y el M\u00f3dulo Docente \u00b7 Las opciones se barajan en cada carga.</footer>
+</div>
+<script>
+const DATA = [{"t": "Escalas modales", "q": "Si construyes una escala SOLO con notas naturales partiendo de MI (sin alteraciones), ¿entre qué grados quedan los semitonos?", "o": ["Entre III-IV y VII-VIII", "Entre I-II y V-VI", "Entre II-III y VI-VII", "Entre IV-V y VII-VIII"], "c": 1, "e": "Desde Mi: mi-fa (ST, I-II) y si-do (ST, V-VI). Los semitonos naturales (mi-fa y si-do) caen aquí en I-II y V-VI (modo frigio)."}, {"t": "Escalas modales", "q": "Construyendo una escala desde FA con notas naturales (sin alteraciones), los semitonos quedan entre los grados:", "o": ["III-IV y VII-VIII", "I-II y V-VI", "IV-V y VII-VIII", "II-III y VI-VII"], "c": 2, "e": "Desde Fa: F(I)G(II)A(III)B(IV)C(V)D(VI)E(VII)F. Los semitonos naturales si-do (B-C) y mi-fa (E-F) caen entre IV-V y VII-VIII (modo lidio)."}, {"t": "Escalas modales", "q": "Partiendo de SOL con notas naturales, los semitonos (si-do y mi-fa) quedan entre los grados:", "o": ["I-II y V-VI", "III-IV y VI-VII", "II-III y VII-VIII", "IV-V y VII-VIII"], "c": 1, "e": "Desde Sol: G(I)A(II)B(III)C(IV)D(V)E(VI)F(VII)G. Si-do = III-IV; mi-fa = VI-VII (modo mixolidio)."}, {"t": "Intervalos", "q": "El intervalo ascendente de MI a DO es:", "o": ["Quinta", "Sexta (mi-fa-sol-la-si-do)", "Séptima", "Octava"], "c": 1, "e": "Mi(1)-Fa(2)-Sol(3)-La(4)-Si(5)-Do(6) = sexta ascendente. Se cuentan todas las notas incluidas inicial y final."}, {"t": "Intervalos", "q": "El intervalo ascendente de SI a FA es:", "o": ["Cuarta", "Quinta (si-do-re-mi-fa)", "Sexta", "Tercera"], "c": 1, "e": "Si(1)-Do(2)-Re(3)-Mi(4)-Fa(5) = quinta ascendente."}, {"t": "Intervalos", "q": "El intervalo DESCENDENTE de SOL a DO es:", "o": ["Cuarta descendente", "Quinta descendente (sol-fa-mi-re-do)", "Sexta descendente", "Octava descendente"], "c": 1, "e": "Descendiendo: Sol(1)-Fa(2)-Mi(3)-Re(4)-Do(5) = quinta descendente."}, {"t": "Intervalos", "q": "De FA a RE ascendente, el intervalo es:", "o": ["Quinta", "Sexta (fa-sol-la-si-do-re)", "Séptima", "Cuarta"], "c": 1, "e": "Fa(1)-Sol(2)-La(3)-Si(4)-Do(5)-Re(6) = sexta ascendente."}, {"t": "Intervalos", "q": "Un alumno cuenta 'los espacios' entre Do y Sol y dice que es una quinta porque hay 4 pasos. ¿Qué falla?", "o": ["Nada, es correcto", "El intervalo se nombra por el número de NOTAS contadas (do-re-mi-fa-sol = 5), no por el número de pasos o espacios", "Debería ser una cuarta", "Debería ser una sexta"], "c": 1, "e": "El resultado (quinta) es correcto, pero el método no: se cuentan las notas incluyendo inicial y final (5), no los 'pasos' intermedios. Confundir notas con huecos induce a error en otros intervalos."}, {"t": "Transposición", "q": "Si transponemos una melodía de DO mayor a RE mayor, su armadura pasará a tener:", "o": ["Un bemol (si♭)", "Dos sostenidos (fa♯ y do♯)", "Tres sostenidos", "Ningún cambio de armadura"], "c": 1, "e": "Re mayor exige dos sostenidos (fa♯ y do♯) para conservar la estructura T-T-ST-T-T-T-ST."}, {"t": "Transposición", "q": "Para conservar la estructura de escala mayor partiendo de FA se necesita:", "o": ["Dos sostenidos", "Un bemol (si♭)", "Un sostenido (fa♯)", "Ninguna alteración"], "c": 1, "e": "Fa mayor requiere un bemol (si♭): fa-sol-la-si♭-do-re-mi-fa, manteniendo T-T-ST-T-T-T-ST."}, {"t": "Transposición", "q": "Al transponer la 2ª voz de 'Luna lunera', el Módulo indica que es necesario hacerlo porque:", "o": ["Tiene notas más agudas que la 1ª voz", "Contiene notas más graves, no aptas tal cual para niños pequeños", "Cambia de compás", "Tiene más armónicos"], "c": 1, "e": "La 2ª voz contiene notas más graves; para usarla con niños habría que transportarla. Con los pequeños conviene usar solo la 1ª voz."}, {"t": "Transposición", "q": "Lo esencial al transponer es que se trasladan:", "o": ["Los nombres exactos de las notas", "Las funciones y relaciones interválicas (el diseño melódico), modificando la altura global", "El tempo y la dinámica", "Los acentos del compás"], "c": 1, "e": "Se trasladan funciones y relaciones (grados, diseño melódico, interválica), no los nombres de las notas; cambia la altura global, no las relaciones internas."}, {"t": "Compás", "q": "El compás 3/8 es:", "o": ["Compuesto ternario", "Simple ternario (tres pulsos de corchea)", "Compuesto binario", "Simple binario"], "c": 1, "e": "3/8 es SIMPLE ternario: tres pulsos de corchea. No es compuesto, porque 3 no es múltiplo de 3 mayor que 3."}, {"t": "Compás", "q": "El 9/8 es compuesto ternario. Su pulso real y nº de pulsos son:", "o": ["Corchea; nueve pulsos", "Negra con puntillo; tres pulsos (de tres corcheas cada uno)", "Negra; tres pulsos", "Blanca con puntillo; dos pulsos"], "c": 1, "e": "9/8: nueve subdivisiones (corcheas) agrupadas en tres pulsos ternarios; el pulso real es la negra con puntillo (3 corcheas)."}, {"t": "Compás", "q": "¿Qué par de compases comparte el MISMO carácter acentual (binario)?", "o": ["3/4 y 9/8", "2/4 y 6/8", "4/4 y 12/8", "3/8 y 3/4"], "c": 1, "e": "Binarios (2 pulsos, F-D): 2/4 (simple) y 6/8 (compuesto). 3/4 y 9/8 son ternarios; 4/4 y 12/8 son cuaternarios."}, {"t": "Compás", "q": "En un compás de 6/8, ¿cuántas SEMICORCHEAS entran en total?", "o": ["6", "8", "12", "16"], "c": 2, "e": "6/8 contiene 6 corcheas; como cada corchea son 2 semicorcheas, caben 12 semicorcheas en el compás."}, {"t": "Compás", "q": "El compás 2/2 (alla breve) es:", "o": ["Compuesto binario", "Simple binario (dos pulsos de blanca)", "Simple cuaternario", "Compuesto cuaternario"], "c": 1, "e": "2/2 es simple binario: dos pulsos, cada uno equivalente a una blanca."}, {"t": "Compás", "q": "Un estudiante afirma que 6/8, al tener 6 arriba, es 'cuaternario porque 6 es par'. El error es:", "o": ["Ninguno, es correcto", "La cifra superior en compuestos indica subdivisiones, no pulsos: 6/8 es BINARIO (2 pulsos ternarios)", "Debería ser ternario", "6/8 es simple"], "c": 1, "e": "En los compuestos la cifra superior cuenta subdivisiones; 6/8 agrupa 6 corcheas en 2 pulsos ternarios → es binario, no cuaternario."}, {"t": "Figuras rítmicas", "q": "En un compás de 3/4, ¿cuántas semicorcheas caben?", "o": ["6", "8", "12", "3"], "c": 2, "e": "3/4 = 3 negras; cada negra = 4 semicorcheas → 12 semicorcheas."}, {"t": "Figuras rítmicas", "q": "Si en 4/4 sustituimos una negra por su silencio y rellenamos el resto con corcheas, ¿cuántas corcheas suenan?", "o": ["8", "7", "6", "4"], "c": 2, "e": "4/4 = 4 pulsos = 8 corcheas potenciales. Una negra (1 pulso) convertida en silencio ocupa 2 corcheas de silencio; quedan 6 corcheas sonando."}, {"t": "Tempo–Ritmo", "q": "Tras un accelerando seguido de un ritardando que devuelve al tempo inicial, el RITMO de la pieza:", "o": ["Ha cambiado por las variaciones de velocidad", "Permanece idéntico: el tempo no altera la organización rítmica", "Se ha vuelto ternario", "Ha perdido sus acentos"], "c": 1, "e": "Modificar la velocidad (agógica) no altera el ritmo: las proporciones de duración se mantienen, como una fotocopia ampliada/reducida."}, {"t": "Tempo", "q": "Ordena correctamente de menor a mayor movimiento: Andante, Andantino, Adagio, Allegretto.", "o": ["Andante < Andantino < Adagio < Allegretto", "Adagio < Andante < Andantino < Allegretto", "Allegretto < Andantino < Andante < Adagio", "Adagio < Andantino < Andante < Allegretto"], "c": 1, "e": "Adagio (despacio) < Andante (caminando) < Andantino (algo más movido que andante) < Allegretto (poco rápido)."}, {"t": "Acústica (dB)", "q": "Sobre los decibelios (curvas de Wegel/umbral), ¿qué afirmación es CORRECTA?", "o": ["0 dB es ausencia total de sonido", "Los decibelios son una escala logarítmica y relativa, no una medida absoluta; 0 dB es el umbral de audición estándar", "La escala de dB es lineal", "Oímos por igual todas las frecuencias a la misma intensidad"], "c": 1, "e": "El dB es una escala logarítmica y relativa; 0 dB es el umbral de audición estándar (no silencio absoluto), y la sensibilidad varía con la frecuencia (oímos mejor el habla)."}, {"t": "Parámetros del sonido", "q": "Señala la afirmación FALSA sobre los parámetros del sonido:", "o": ["La altura se corresponde con la frecuencia", "La intensidad se corresponde con la amplitud", "El timbre se corresponde con la amplitud", "El timbre se corresponde con el espectro (armónicos)"], "c": 2, "e": "FALSA: el timbre NO se corresponde con la amplitud (eso es la intensidad), sino con el espectro/armónicos."}, {"t": "Parámetros del sonido", "q": "¿Cuál de estas afirmaciones es la ÚNICA correcta?", "o": ["Una onda sinusoidal contiene muchos armónicos", "La armonía y los armónicos son lo mismo", "La onda sinusoidal es el único sonido puro (sin armónicos) y se obtiene con diapasón o electrónicamente", "El timbre depende solo de la frecuencia fundamental"], "c": 2, "e": "La sinusoide es el único sonido puro sin armónicos; 'armónicos' (componentes de un sonido) no es 'armonía' (simultaneidad); el timbre depende de la fundamental MÁS los armónicos."}, {"t": "Sonido determinado/indeterminado", "q": "Señala la combinación CORRECTA de material y tipo de sonido:", "o": ["Triángulo: metal, determinado", "Xilófono: metal, indeterminado", "Triángulo: metal, indeterminado; Xilófono: madera, determinado", "Güiro: metal, determinado"], "c": 2, "e": "El triángulo (metal) es indeterminado y el xilófono (madera) es determinado: el material NO define el tipo de sonido; lo hace la regularidad de la vibración."}, {"t": "Sonido determinado/indeterminado", "q": "¿Cuál es un sonido SEMI-indeterminado?", "o": ["Maracas", "Cencerros", "Carrillón", "Triángulo"], "c": 1, "e": "Los cencerros se clasifican como semi-indeterminados; maracas y triángulo son indeterminados y el carrillón, determinado."}, {"t": "Análisis de partitura", "q": "En 'Tengo una muñeca' (3/4) el ámbito es de sexta (Do grave – La aguda). Si un grupo no llega al La, ¿qué recurso teórico sería el más adecuado y por qué?", "o": ["Acelerar el tempo, porque reduce el ámbito", "Transponer la canción a una tonalidad más grave, ya que se mantienen las relaciones internas pero baja la altura global", "Cambiar el compás a 4/4", "Eliminar el silencio final"], "c": 1, "e": "La transposición traslada el diseño melódico a otra altura sin alterar las relaciones internas; ni el tempo ni el compás modifican el ámbito."}, {"t": "Análisis de partitura", "q": "'Antón Pirulero' está en 3/4. ¿Qué figura representa el PULSO y cuántas SUBDIVISIONES hay por compás?", "o": ["Pulso = corchea; 3 subdivisiones", "Pulso = negra (3 por compás); subdivisión = corchea (6 por compás)", "Pulso = blanca; 2 subdivisiones", "Pulso = negra con puntillo; 9 subdivisiones"], "c": 1, "e": "En 3/4 el pulso es la negra (3 por compás) y la subdivisión binaria es la corchea (2 por pulso → 6 por compás)."}, {"t": "Análisis de partitura", "q": "'Luna lunera' usa mi-sol-la, con 8 compases en 4 fragmentos (3 similares). Su extensión y sus intervalos son:", "o": ["Quinta; intervalos de 2ª y 4ª", "Cuarta; intervalos de 2ª y 3ª", "Sexta; intervalos de 3ª y 5ª", "Octava; solo segundas"], "c": 1, "e": "De mi a la hay una cuarta (mi-fa-sol-la); entre mi-sol hay 3ª y entre sol-la (o mi-fa) 2ª. Extensión de cuarta con intervalos de 2ª y 3ª."}, {"t": "Análisis de partitura", "q": "En el Módulo, 'El tío Tintaina' tiene una versión grabada distinta a la escrita: está en OTRA tonalidad y el ritmo no es idéntico. La tarea propuesta es:", "o": ["Cambiar la letra", "Reconocer con el metalófono cuál es la tónica (1.er grado) y descubrir la tonalidad de la grabación", "Acelerar la versión escrita", "Transcribir los armónicos"], "c": 1, "e": "Se pide reconocer la tónica con el metalófono y deducir la tonalidad de la grabación, además de hallar las diferencias rítmicas."}, {"t": "Forma", "q": "Señala la asociación FALSA entre canción y forma:", "o": ["Estaba una pastora → A: a a'", "La tía Mónica → A: a b", "Ron, ron, ron → estrofa y estribillo", "Al alimón → forma estrófica de una sola frase A"], "c": 2, "e": "FALSA: 'Ron, ron, ron' es forma lied (a b a), no estrofa-estribillo. La estructura estrofa-estribillo corresponde a 'El tío Tintaina' y 'El brujito de Gulugú'."}, {"t": "Forma", "q": "¿Cuál es la diferencia estructural entre 'Estaba una pastora' y 'La tía Mónica'?", "o": ["Ninguna, ambas son lied", "'Estaba una pastora' divide A en dos semifrases muy parecidas (a a'); 'La tía Mónica' presenta dos fragmentos diferentes (a b)", "Ambas son canciones de motivo", "'La tía Mónica' es estrofa-estribillo"], "c": 1, "e": "Pastora: A: a a' (semifrases casi idénticas). Tía Mónica: A: a b (fragmentos distintos)."}, {"t": "Forma", "q": "'Un tallarín' es 'la excepción' entre los ejemplos de forma porque:", "o": ["Es la única en compás compuesto", "Es la única que NO procede de la tradición oral (es una canción de autor con motivo fa-do-re)", "Es la única con estribillo", "Es la única en modo menor"], "c": 1, "e": "Salvo 'Yo tengo un tallarín', las demás son populares/de tradición oral (sujetas a variaciones); es además canción de motivo (fa-do-re)."}, {"t": "Tesitura y extensión", "q": "Señala la afirmación CORRECTA:", "o": ["Una voz no educada tiene mayor tesitura que una educada", "La extensión de la voz humana general (~3 octavas) supera a la tesitura de una voz educada (~2 octavas)", "Tesitura y extensión coinciden en la voz infantil", "La voz infantil tiene tesitura cómoda en el registro grave"], "c": 1, "e": "La extensión (hasta ~3 octavas) siempre supera a la tesitura; la educada ronda 2 octavas de tesitura y la no educada ~1 o menos. La tesitura infantil cómoda es aguda."}, {"t": "Voz infantil", "q": "Relaciona correctamente los datos de la voz infantil:", "o": ["Frecuencia fundamental niño 5 años ~120 Hz; presión pulmonar igual a la del adulto", "Frecuencia fundamental niño 5 años ~Re4; presión pulmonar (4-8 años) 50-60% mayor que la del adulto", "Cuerdas vocales crecen más rápido en niñas; ~Mi4 a los 5 años", "Frecuencia fundamental ~200 Hz; cuerdas de 16 mm a los 6 años"], "c": 1, "e": "Niño de 5 años ~Re4 de fundamental; presión pulmonar infantil (4-8 años) 50-60% mayor; las cuerdas crecen más rápido en varones (0,7 vs 0,4 mm/año)."}, {"t": "Recomendaciones vocales", "q": "¿Por qué un maestro VARÓN suele no causar el problema vocal que sí puede causar una maestra de voz grave?", "o": ["Porque los niños afinan mejor con hombres", "Porque su voz, una octava más grave, lleva a los niños a cambiar de octava espontáneamente; la voz femenina grave, cercana, se imita literalmente", "Porque los hombres cantan más fuerte", "Porque las mujeres no deben cantar"], "c": 1, "e": "La voz masculina, una octava por debajo, hace que el niño cambie de octava de forma natural; la voz femenina grave, cercana e 'imitable', induce imitación literal y forzada."}, {"t": "Acústica", "q": "Sobre el espectro audible y la voz, señala lo CORRECTO:", "o": ["La voz hablada cubre todo el espectro audible (16-20000 Hz)", "La mayoría de la voz hablada se sitúa entre 80 y 1100 Hz, dentro de la zona donde mejor oímos", "Los infrasonidos (>20000 Hz) son inaudibles", "La voz hablada está sobre los 5000 Hz"], "c": 1, "e": "La voz hablada (80-1100 Hz) coincide con la zona de máxima sensibilidad auditiva; los infrasonidos son < 16-20 Hz (no > 20000, eso son ultrasonidos)."}, {"t": "Organología", "q": "Señala la afirmación FALSA sobre los idiófonos de láminas:", "o": ["El xilófono tiene placas de madera", "El metalófono tiene sonido más prolongado y se toca con baquetas suaves (fieltro)", "El carrillón se fabrica en tres tamaños (soprano, alto y bajo)", "El metalófono tiene placas de metal"], "c": 2, "e": "FALSA: el carrillón solo se fabrica en dos registros (soprano y contralto); xilófono y metalófono sí tienen tres tamaños (soprano, alto, bajo)."}, {"t": "Organología", "q": "Agrupa correctamente por MODO de producción del sonido (idiófonos indeterminados):", "o": ["Güiro = agitar; maracas = raspar", "Crótalos = entrechocar; güiro = raspar; maracas = sacudir; triángulo = percutir", "Triángulo = raspar; claves = agitar", "Maracas = entrechocar; crótalos = raspar"], "c": 1, "e": "Crótalos se entrechocan, güiro se raspa, maracas se sacuden/agitan y triángulo/claves se percuten. Todos son idiófonos de sonido indeterminado."}, {"t": "Organología", "q": "Señala la clasificación CORRECTA:", "o": ["Pandereta = idiófono", "Boomwhackers = indeterminado", "Palo de lluvia = determinado", "Cencerros = semi-determinado; pandereta = membranófono; boomwhackers = determinado"], "c": 3, "e": "Cencerros: semi-determinado; pandereta: membranófono (parche + sonajas); boomwhackers: determinado (tubos afinados). Palo de lluvia es indeterminado."}, {"t": "Organología", "q": "La diferencia entre 'caja china' y 'caja china tubular' es que:", "o": ["No existe la tubular", "La tubular es un bloque con perforación interior y superficie acanalada (puede rasparse como un güiro); la caja china tiene ranura lateral y se percute", "Ambas se agitan", "La tubular es membranófono"], "c": 1, "e": "La caja china tubular tiene perforación interior y superficie acanalada (admite raspado como un güiro); la caja china tradicional tiene ranura lateral y se percute."}, {"t": "Ritmo y lenguaje", "q": "Según Igoa (2010), reconocemos los límites entre palabras en el habla porque:", "o": ["Hay pausas físicas claras entre todas las palabras", "El lenguaje oral es un continuo sonoro y un procesamiento cerebral complejo analiza simultáneamente fonemas, sílabas, palabras y prosodia", "Cada palabra tiene un acento musical", "Las palabras se separan por silencios largos"], "c": 1, "e": "No hay pausas evidentes: el habla es un continuo sonoro y el cerebro segmenta analizando a la vez fonemas, sílabas, palabras y prosodia."}, {"t": "Ritmo y lenguaje", "q": "En una canción, cada sílaba equivale a un 'golpe' musical SALVO cuando:", "o": ["Hay un acento agudo", "Se produce una sinalefa (dos vocales de palabras distintas se integran en una emisión)", "La palabra es esdrújula", "El compás es compuesto"], "c": 1, "e": "La sinalefa une dos vocales de palabras distintas en una sola emisión, integrándolas en un único golpe musical."}, {"t": "Ritmo y lenguaje", "q": "Sobre el acento prosódico y la organización rítmica, ¿qué es CORRECTO?", "o": ["Esdrújula y aguda encajan igual en cualquier patrón", "No es lo mismo una esdrújula (pájaro) que una aguda (perejil); el ritmo verbal es dinámico y exige atender acentos, pausas y reorganizaciones", "El acento de palabra siempre coincide con el del compás", "La prosodia no afecta a la música"], "c": 1, "e": "El acento prosódico difiere (esdrújula vs aguda) y condiciona el encaje texto-música; el ritmo verbal es flexible y exige atender acentos, pausas y reorganizaciones (congruencia vs contradicción rítmica)."}, {"t": "Birritmia/polirritmia", "q": "Marcar el pulso con los pies mientras se palmea la subdivisión es un ejemplo de:", "o": ["Polirritmia compleja", "Birritmia (dos ritmos distintos sobre el mismo pulso de referencia)", "Ostinato melódico", "Eco rítmico"], "c": 1, "e": "Es birritmia: dos ritmos diferentes (pulso y subdivisión) que comparten el mismo pulso de referencia."}, {"t": "Ostinato", "q": "El ostinato de 'We Will Rock You' está formado por:", "o": ["Una negra y dos corcheas", "Dos corcheas y una negra", "Cuatro semicorcheas", "Una blanca y una negra"], "c": 1, "e": "El patrón es dos corcheas + una negra, repetido como ostinato rítmico."}, {"t": "El silencio / Escucha", "q": "La 'limpieza de oídos' de Murray Schafer y el trabajo del silencio comparten el objetivo de:", "o": ["Aumentar el volumen del entorno", "Entrenar la escucha activa para percibir sonidos que dejamos de atender por costumbre y dar valor al silencio", "Eliminar todos los sonidos", "Medir los decibelios"], "c": 1, "e": "Ambos educan la escucha: la 'limpieza de oídos' recupera sonidos ignorados por costumbre y el silencio se trabaja como espacio de escucha, atención y espera."}, {"t": "Parámetros del sonido", "q": "Sobre la terminología, señala la afirmación CORRECTA:", "o": ["Para la altura se usa 'alto/bajo' y para la intensidad 'agudo/grave'", "Para la altura se usa 'agudo/grave' y para la intensidad 'fuerte/suave'; 'alto/bajo' y 'tono' se evitan por ambiguos", "'Tono' es el término preferido para la altura", "La intensidad se mide en hercios"], "c": 1, "e": "Altura → agudo/grave; intensidad → fuerte/suave. Se evita 'alto/bajo' (confunde ambos) y 'tono' (tiene varios significados); la intensidad se relaciona con la amplitud, no con Hz."}, {"t": "Música como lenguaje", "q": "La afirmación 'la música es un lenguaje universal' es METAFÓRICA porque, aunque la reconocen todas las culturas, la música:", "o": ["Tiene signos de significado fijo y articula proposiciones", "No tiene signos con significado fijo ni articula proposiciones, órdenes o preguntas", "Necesita traducción entre culturas", "Solo comunica conceptos"], "c": 1, "e": "Es universal (la reconocen todas las culturas, emociona, no necesita traducción) pero NO es lenguaje estricto: carece de signos fijos y no construye enunciados conceptuales."}];
+let pool = [], answered = {};
+const $ = s => document.querySelector(s);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildPool(){
+  const sel=$('#filtro').value;
+  let base=DATA.map((q,idx)=>({...q,_gid:idx}));
+  if(sel!=='__all__') base=base.filter(q=>q.t===sel);
+  base=shuffle(base.slice());
+  pool=base.map(q=>{const opts=q.o.map((text,i)=>({text,correct:i===q.c}));shuffle(opts);
+    return {gid:q._gid,tema:q.t,enun:q.q,exp:q.e,opts};});
+  answered={};render();updateScore();
+}
+function render(){
+  const cont=$('#lista');cont.innerHTML='';
+  if(pool.length===0){cont.innerHTML='<p class="vacio">No hay preguntas para este filtro.</p>';return;}
+  const letras=['A','B','C','D'];
+  pool.forEach((q,qi)=>{
+    const card=document.createElement('div');card.className='pregunta';card.id='q'+qi;
+    const cab=document.createElement('div');cab.className='cab';
+    cab.innerHTML='<span class="num">Pregunta '+(qi+1)+'</span><span class="tema">'+q.tema+'</span>';
+    card.appendChild(cab);
+    const en=document.createElement('div');en.className='enun';en.textContent=q.enun;card.appendChild(en);
+    const ol=document.createElement('ol');ol.className='ops';
+    q.opts.forEach((op,oi)=>{
+      const li=document.createElement('li');li.id='q'+qi+'o'+oi;
+      const btn=document.createElement('button');btn.className='op';
+      btn.innerHTML='<span class="letra">'+letras[oi]+'</span><span>'+op.text+'</span>';
+      btn.onclick=()=>answer(qi,oi);li.appendChild(btn);ol.appendChild(li);
+    });
+    card.appendChild(ol);
+    const fb=document.createElement('div');fb.className='feedback';fb.id='fb'+qi;card.appendChild(fb);
+    cont.appendChild(card);
+  });
+}
+function answer(qi,oi){
+  const q=pool[qi];if(answered.hasOwnProperty(q.gid))return;
+  const acierto=q.opts[oi].correct;answered[q.gid]=acierto;
+  q.opts.forEach((op,k)=>{const li=document.getElementById('q'+qi+'o'+k);
+    li.querySelector('button').disabled=true;
+    if(op.correct)li.classList.add('bien');
+    if(k===oi&&!op.correct)li.classList.add('mal');});
+  const fb=document.getElementById('fb'+qi);
+  fb.className='feedback show '+(acierto?'correcto':'incorrecto');
+  fb.innerHTML='<div class="veredicto">'+(acierto?'\u00a1Correcto!':'Incorrecto')+'</div><div class="exp">'+q.exp+'</div>';
+  updateScore();
+}
+function updateScore(){
+  const vals=Object.values(answered);
+  const acc=vals.filter(Boolean).length, fall=vals.length-acc;
+  $('#mAcc').textContent=acc;$('#mFall').textContent=fall;
+  $('#mResp').textContent=vals.length;$('#mTot').textContent=pool.length;
+  $('#mPct').textContent=vals.length?Math.round(acc/vals.length*100)+'%':'\u2014';
+  $('#barra').style.width=pool.length?(vals.length/pool.length*100)+'%':'0%';
+}
+function initFiltro(){
+  const temas=[...new Set(DATA.map(q=>q.t))].sort((a,b)=>a.localeCompare(b,'es'));
+  $('#filtro').innerHTML='<option value="__all__">Todos los temas ('+DATA.length+')</option>'+
+    temas.map(t=>'<option value="'+t.replace(/"/g,'&quot;')+'">'+t+'</option>').join('');
+  $('#filtro').onchange=buildPool;
+}
+$('#btnShuffle').onclick=buildPool;
+$('#btnReset').onclick=()=>{answered={};render();updateScore();};
+initFiltro();buildPool();
+</script>
+</body>
+</html>
